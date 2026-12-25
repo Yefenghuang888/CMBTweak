@@ -13,10 +13,10 @@ jobs:
 
       - name: Install Theos
         run: |
-          sudo rm -rf /opt/theos/sdks /opt/theos/theos
+          sudo rm -rf /opt/theos
           sudo mkdir -p /opt/theos
           sudo chown $USER /opt/theos
-          git clone --recursive https://github.com/theos/theos.git /opt/theos/theos
+          git clone --recursive https://github.com/theos/theos.git /opt/theos
           git clone --depth 1 https://github.com/theos/sdks.git /opt/theos/sdks
           echo "THEOS=/opt/theos" >> $GITHUB_ENV
 
