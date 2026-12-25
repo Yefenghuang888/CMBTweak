@@ -1,0 +1,29 @@
+name: Build CMBTweak deb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          sudo mkdir -p /opt/theos
+          sudo chown $USER /opt/theos
+          git clone --recursive https://github.com/theos/theos.git /opt/theos
+          git clone --depth 1 https://github.com/theos/sdks.git /opt/theos/sdks
+          echo "THEOS=/opt/theos" >> $GITHUB_ENV
+
+      - name: Build package
+        run: make package FINALPACKAGE=1
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMBTweak-deb
+          path: packages/*.deb
