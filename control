@@ -1,0 +1,9 @@
+Package: com.yehuang.cmbtweak
+Name: 招行本地余额
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 本地修改招商银行 App「我的」页显示的余额（只改显示，不联网）。
+Author: 夜凤凰
+Maintainer: 夜凤凰
+Section: Tweaks
+Depends: firmware (>= 14.0), mobilesubstrate
